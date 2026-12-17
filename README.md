@@ -1,4 +1,4 @@
-<p align="center">
+ <p align="center">
   <img src="assets/skins-banner.png" alt="Skins — a profile customization plugin for Valenced" width="100%" />
 </p>
 
@@ -182,7 +182,7 @@ The plugin version is defined in `manifest.json`. Each release should increment 
 
 ## ✦ Credits
 
-**Author:** zZz for Android  
+**Creator:** XPEC (Discord)  
 **Platform:** Valenced  
 **Plugin:** Skins
 
