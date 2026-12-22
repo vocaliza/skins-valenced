@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/REPLACE_WITH_BANNER_FILENAME" width="100%" alt="Skins for Valenced">
+  <img src="assets/skins-banner.png" width="100%" alt="Skins for Valenced">
 </p><h1 align="center">Skins for Valenced</h1><p align="center">
   Customize your profile. Make it yours.
 </p><p align="center">
