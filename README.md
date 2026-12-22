@@ -2,21 +2,27 @@
   <img src="assets/skins-banner.png" width="100%" alt="Skins for Valenced">
 </p><h1 align="center">Skins for Valenced</h1><p align="center">
   Customize your profile. Make it yours.
-</p><p align="center">
+  <br>
   A client-side appearance plugin for Valenced.
 </p><p align="center">
+  <a href="#overview">Overview</a> ·
   <a href="#features">Features</a> ·
   <a href="#installation">Installation</a> ·
   <a href="#screenshots">Screenshots</a> ·
+  <a href="#compatibility">Compatibility</a> ·
   <a href="#privacy">Privacy</a> ·
   <a href="#development">Development</a>
 </p>---
 
+<a id="overview"></a>
+
 Overview
 
-Skins lets you customize how your Discord profile looks on your own device.
+Skins gives you more control over how your Discord profile looks on your device.
 
-From profile appearances and badges to themes, typography and server tags, everything is designed to give you more control over your visual experience.
+Customize profile appearances, badges, themes, typography and server tags, all through one plugin.
+
+<a id="features"></a>
 
 Features
 
@@ -27,9 +33,13 @@ Features
 - Server tags — Customize tag appearances.
 - Presets — Save and reuse your favorite configurations.
 
+<a id="installation"></a>
+
 Installation
 
-Add the Skins repository to Valenced:
+Repository
+
+Add the official Skins repository to Valenced:
 
 "https://vocaliza.github.io/skins-valenced/index.json"
 
@@ -45,28 +55,36 @@ Manual installation
 
 You can also install Skins using a ZIP file through Install from file.
 
-Keep in mind that sideloaded installations are not connected to the repository and won't receive automatic updates.
+Sideloaded installations are not connected to the repository and won't receive automatic updates.
 
-If you're switching from the old "xx.profile-spoof" plugin, install this version once using the new ID: "skins".
+If you're switching from the old "xx.profile-spoof" installation, install this version once using the new plugin ID: "skins".
+
+<a id="screenshots"></a>
 
 Screenshots
 
 <p align="center">
-  <!-- Add your screenshots here -->
-</p>Compatibility
+  <!-- Add screenshots here when available -->
+</p><a id="compatibility"></a>
+
+Compatibility
 
 Requirement| Version
 Valenced API| ">=1 <2"
 Discord| "*"
 Plugin ID| "skins"
 
+<a id="privacy"></a>
+
 Privacy
 
-Skins applies visual changes locally on your device.
+Skins applies visual modifications locally on your device.
 
 - No changes are made to Discord's servers.
 - Your actual account information is not modified.
 - Visual Nitro-style customizations do not grant real Nitro benefits.
+
+<a id="development"></a>
 
 Development
 
@@ -89,7 +107,7 @@ Publishing updates
 3. Commit and push your changes to "main".
 4. GitHub Actions builds and publishes the ZIP and updates "index.json".
 
-Never reuse a previously published version. Keep the plugin ID as "skins".
+Never reuse or lower a published version. Keep the plugin ID as "skins".
 
 GitHub Pages setup
 
@@ -97,12 +115,16 @@ GitHub Pages setup
 - Workflow permissions: Read and write.
 - Pages deployment: "gh-pages" branch, root directory.
 
-The release workflow handles the repository index and packaged releases.
+The release workflow handles packaging, SHA-256 generation and repository index updates.
+
+<a id="credits"></a>
 
 Credits
 
 Creator: XPEC
 Platform: Valenced
+
+<a id="disclaimer"></a>
 
 Disclaimer
 
