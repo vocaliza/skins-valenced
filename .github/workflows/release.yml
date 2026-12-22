@@ -1,0 +1,67 @@
+name: Publish Valenced plugin repository
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: skins-plugin-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Package plugin
+        run: python scripts/release.py prepare --out-dir _release
+
+      - name: Check out published pool
+        id: pool
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: published
+          fetch-depth: 0
+
+      - name: Generate repository index
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          mkdir -p published/pool
+          BASE_URL="https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}"
+          python scripts/release.py publish --artifact-dir _release --published-dir published --base-url "$BASE_URL"
+
+      - name: Commit and push repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          if [ ! -d published/.git ]; then
+            git init -b gh-pages published
+            git -C published remote add origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          fi
+          git -C published config user.name "github-actions[bot]"
+          git -C published config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git -C published remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git -C published add index.json pool/
+          if git -C published diff --cached --quiet; then
+            echo "No repository changes to publish."
+          else
+            git -C published commit -m "Publish Skins repository"
+            git -C published push origin HEAD:gh-pages
+          fi
