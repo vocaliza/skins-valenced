@@ -1,46 +1,117 @@
-# Skins for Valenced
+<p align="center">
+  <img src="assets/REPLACE_WITH_BANNER_FILENAME" width="100%" alt="Skins for Valenced">
+</p><h1 align="center">Skins for Valenced</h1><p align="center">
+  Customize your profile. Make it yours.
+</p><p align="center">
+  A client-side appearance plugin for Valenced.
+</p><p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#installation">Installation</a> ·
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#privacy">Privacy</a> ·
+  <a href="#development">Development</a>
+</p>---
 
-Skins is a client-side profile appearance plugin for Valenced. This repository packages the prebuilt plugin bundle and publishes it as a Valenced-compatible plugin repository.
+Overview
 
-## Install through the repository
+Skins lets you customize how your Discord profile looks on your own device.
 
-1. Open **Settings → Valenced → Plugins**.
-2. Open the plugin repository manager (gear icon) and add:
-   `https://vocaliza.github.io/skins-valenced/index.json`
-3. Open **Browse Plugins**, find **Skins**, and install it.
-4. Keep the repository enabled. Valenced can then check for newer versions and apply updates after Discord restarts.
+From profile appearances and badges to themes, typography and server tags, everything is designed to give you more control over your visual experience.
 
-A ZIP installed with **Install from file** is sideloaded and is not linked to this repository. To move an existing installation to repository-based updates, install the repository version with the same plugin ID. The plugin ID in this package is `skins`.
+Features
 
-## Repository layout
+- Profile customization — Avatars, banners and image positioning.
+- Badges & decorations — Customize profile cosmetics and their appearance.
+- Themes & typography — Colors, fonts and text styling.
+- Identity — Display names, usernames and profile details.
+- Server tags — Customize tag appearances.
+- Presets — Save and reuse your favorite configurations.
 
-```text
+Installation
+
+Add the Skins repository to Valenced:
+
+"https://vocaliza.github.io/skins-valenced/index.json"
+
+1. Open Settings → Valenced → Plugins.
+2. Open the repository manager using the gear icon.
+3. Add the repository URL.
+4. Open Browse Plugins.
+5. Find Skins and install it.
+
+Keep the repository enabled to receive future updates.
+
+Manual installation
+
+You can also install Skins using a ZIP file through Install from file.
+
+Keep in mind that sideloaded installations are not connected to the repository and won't receive automatic updates.
+
+If you're switching from the old "xx.profile-spoof" plugin, install this version once using the new ID: "skins".
+
+Screenshots
+
+<p align="center">
+  <!-- Add your screenshots here -->
+</p>Compatibility
+
+Requirement| Version
+Valenced API| ">=1 <2"
+Discord| "*"
+Plugin ID| "skins"
+
+Privacy
+
+Skins applies visual changes locally on your device.
+
+- No changes are made to Discord's servers.
+- Your actual account information is not modified.
+- Visual Nitro-style customizations do not grant real Nitro benefits.
+
+Development
+
+This repository distributes the prebuilt JavaScript plugin bundle. No Android or Gradle build is required.
+
+Repository structure
+
 plugins/skins/
   manifest.json
   index.js
+
 scripts/release.py
 .github/workflows/release.yml
 repo.config.json
-```
 
-The existing JavaScript bundle is already compiled, so no source tree or Android/Gradle build is required for this JS-only package. The release workflow creates `pool/<id>@<version>.zip`, calculates SHA-256, regenerates `index.json`, and publishes both to the `gh-pages` branch.
+Publishing updates
 
-## Publishing an update
+1. Replace "plugins/skins/index.js" with the updated bundle.
+2. Increase the version in "plugins/skins/manifest.json".
+3. Commit and push your changes to "main".
+4. GitHub Actions builds and publishes the ZIP and updates "index.json".
 
-1. Replace `plugins/skins/index.js` with the new compiled bundle.
-2. Increment `version` in `plugins/skins/manifest.json`. Never reuse or lower a published version.
-3. Commit and push to `main`.
-4. GitHub Actions publishes the new ZIP and updates the repository index.
+Never reuse a previously published version. Keep the plugin ID as "skins".
 
-The plugin ID is `skins` and must remain unchanged for future repository-based updates. This changes the ID from the original `xx.profile-spoof`; an installation registered under that old ID will not update in place. Install this `skins` package once, then future releases can update it normally. Each release must use a higher version, for example `0.23.3` after `0.23.2`.
+GitHub Pages setup
 
-## One-time GitHub setup
+- Default branch: "main".
+- Workflow permissions: Read and write.
+- Pages deployment: "gh-pages" branch, root directory.
 
-- Ensure the repository's default branch is `main`.
-- In **Settings → Actions → General → Workflow permissions**, allow workflows to have read and write permissions.
-- In **Settings → Pages**, select **Deploy from a branch**, branch `gh-pages`, folder `/ (root)`.
-- After the first successful workflow run, the repository index is served at the URL shown above.
+The release workflow handles the repository index and packaged releases.
 
-## Compatibility and privacy
+Credits
 
-The package retains the plugin manifest's declared Valenced API dependency (`>=1 <2`) and Discord dependency (`*`). Skins' visual modifications are applied by the plugin on the local client; consult the plugin implementation and its own documentation for the exact behavior of individual features.
+Creator: XPEC
+Platform: Valenced
+
+Disclaimer
+
+Skins is an independent community-made project. It is not affiliated with, endorsed by, or officially associated with Discord or Valenced. Discord is a trademark of its respective owner.
+
+---
+
+<p align="center">
+  <strong>Skins for Valenced</strong>
+  <br>
+  <sub>Make your profile yours.</sub>
+</p>
