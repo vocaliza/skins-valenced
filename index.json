@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "name": "Skins for Valenced",
-  "description": "Local visual customization plugins for Valenced, maintained by vocaliza.",
+  "name": "Expect(xpec) Plugins",
+  "description": "My plugins for Valenced, all in one place. More coming soon.",
   "plugins": {
     "skins": {
       "name": "Skins",
