@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "id": "skins",
+  "name": "Skins",
+  "description": "Customise how your account looks: profile picture and banner, badges with variants, Nitro look (profile theme, display name style with real fonts, decorations, profile frames), username, display name, Member Since date and connections, tags and presets. Other Skins users see your look and you see theirs automatically; your look is written, invisibly, in your Discord bio (and in the hub channel when one is set).",
+  "author": "zZz for Android",
+  "version": "0.23.2",
+  "dependencies": {
+    "valenced.api": {
+      "version": ">=1 <2"
+    },
+    "discord": {
+      "version": "*"
+    },
+    "valenced.settings": {},
+    "valenced.settings.plugins": {}
+  },
+  "dist": {
+    "script": "index.js"
+  }
+}
