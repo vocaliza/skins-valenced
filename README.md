@@ -12,9 +12,7 @@
   <a href="#compatibility">Compatibility</a> ·
   <a href="#privacy">Privacy</a> ·
   <a href="#development">Development</a>
-</p>---
-
-<a id="overview"></a>
+</p><a id="overview"></a>
 
 Overview
 
@@ -64,15 +62,49 @@ If you're switching from the old "xx.profile-spoof" installation, install this v
 Screenshots
 
 <p align="center">
-  <!-- Add screenshots here when available -->
+  <!-- Screenshot 1 -->
+  <img src="assets/screenshots/overview.png" width="90%" alt="Skins overview">
+</p><p align="center">
+  <sub>Overview</sub>
+</p><p align="center">
+  <!-- Screenshot 2 -->
+  <img src="assets/screenshots/profile-customization.png" width="90%" alt="Profile customization">
+</p><p align="center">
+  <sub>Profile customization</sub>
+</p><p align="center">
+  <!-- Screenshot 3 -->
+  <img src="assets/screenshots/themes.png" width="90%" alt="Themes and typography">
+</p><p align="center">
+  <sub>Themes and typography</sub>
+</p><p align="center">
+  <!-- Screenshot 4 -->
+  <img src="assets/screenshots/server-tags.png" width="90%" alt="Server tags">
+</p><p align="center">
+  <sub>Server tags</sub>
 </p><a id="compatibility"></a>
 
 Compatibility
 
+API compatibility
+
 Requirement| Version
 Valenced API| ">=1 <2"
-Discord| "*"
+Discord API| "*"
 Plugin ID| "skins"
+
+Dependencies
+
+- Valenced plugin runtime.
+- Valenced API.
+- Discord client API.
+- Valenced settings and plugin management modules.
+
+Requirements
+
+- A working Valenced installation.
+- A Discord client supported by Valenced.
+- Plugin installation enabled in Valenced.
+- Access to the plugin repository or a compatible ZIP package.
 
 <a id="privacy"></a>
 
@@ -92,20 +124,42 @@ This repository distributes the prebuilt JavaScript plugin bundle. No Android or
 
 Repository structure
 
-plugins/skins/
-  manifest.json
-  index.js
+skins-valenced/
+├── assets/
+│   ├── skins-banner.png
+│   └── screenshots/
+│       ├── overview.png
+│       ├── profile-customization.png
+│       ├── themes.png
+│       └── server-tags.png
+├── plugins/
+│   └── skins/
+│       ├── manifest.json
+│       └── index.js
+├── scripts/
+│   └── release.py
+├── .github/
+│   └── workflows/
+│       └── release.yml
+└── repo.config.json
 
-scripts/release.py
-.github/workflows/release.yml
-repo.config.json
+File descriptions
+
+File| Purpose
+"manifest.json"| Plugin metadata, ID, version and compatibility information.
+"index.js"| Compiled JavaScript plugin bundle.
+"release.py"| Handles packaging and repository metadata generation.
+"release.yml"| Automates the release process through GitHub Actions.
+"repo.config.json"| Repository configuration.
 
 Publishing updates
 
 1. Replace "plugins/skins/index.js" with the updated bundle.
 2. Increase the version in "plugins/skins/manifest.json".
 3. Commit and push your changes to "main".
-4. GitHub Actions builds and publishes the ZIP and updates "index.json".
+4. GitHub Actions builds and publishes the versioned ZIP package.
+5. The workflow generates the SHA-256 checksum and updates "index.json".
+6. The repository is published to "gh-pages".
 
 Never reuse or lower a published version. Keep the plugin ID as "skins".
 
@@ -122,6 +176,7 @@ The release workflow handles packaging, SHA-256 generation and repository index 
 Credits
 
 Creator: XPEC
+
 Platform: Valenced
 
 <a id="disclaimer"></a>
@@ -129,8 +184,6 @@ Platform: Valenced
 Disclaimer
 
 Skins is an independent community-made project. It is not affiliated with, endorsed by, or officially associated with Discord or Valenced. Discord is a trademark of its respective owner.
-
----
 
 <p align="center">
   <strong>Skins for Valenced</strong>
