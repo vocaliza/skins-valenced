@@ -1,0 +1,32 @@
+{
+  "format": 1,
+  "name": "Skins for Valenced",
+  "description": "Local visual customization plugins for Valenced, maintained by vocaliza.",
+  "plugins": {
+    "skins": {
+      "name": "Skins",
+      "description": "Customise how your account looks: profile picture and banner, badges with variants, Nitro look (profile theme, display name style with real fonts, decorations, profile frames), username, display name, Member Since date and connections, tags and presets. Other Skins users see your look and you see theirs automatically; your look is written, invisibly, in your Discord bio (and in the hub channel when one is set).",
+      "author": "zZz for Android",
+      "channels": {
+        "latest": "0.23.2"
+      },
+      "versions": {
+        "0.23.2": {
+          "url": "https://vocaliza.github.io/skins-valenced/pool/skins@0.23.2.zip",
+          "sha256": "4bd090eed1f097f628db23b4d9f3644a7ac71240d537ae9f3fcf8531da095ba5",
+          "size": 748290,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            },
+            "valenced.settings": {},
+            "valenced.settings.plugins": {}
+          }
+        }
+      }
+    }
+  }
+}
